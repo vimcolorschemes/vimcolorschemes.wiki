@@ -1,1 +1,1 @@
-Welcome to the vimcolorschemes wiki!
+Welcome to the colorschemes.dev wiki!
