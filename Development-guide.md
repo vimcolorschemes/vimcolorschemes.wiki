@@ -1,4 +1,12 @@
-## Getting started
+## Agents
+
+- [The Worker](https://github.com/reobin/colorschemes.dev-worker) (fetches data and feeds the app)
+- [The App](https://github.com/reobin/colorschemes.dev) (Web app presenting the data)
+- The Explorer (CMS-like app to manage data exceptions visually)
+    - Only an idea for now. Follow [the related issue](https://github.com/reobin/colorschemes.dev/issues/15)
+
+
+## Getting started with the app
 
 ### 0. Requirements
 
