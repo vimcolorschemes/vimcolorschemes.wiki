@@ -1,0 +1,1 @@
+<img src="https://github.com/reobin/colorschemes.dev/blob/develop/src/images/logo_text_horizontal.png?raw=true" alt="colorschemes.dev logo" />
