@@ -10,7 +10,7 @@
 
 The Worker is a [python](https://www.python.org/) function that runs daily. Its main goal is to fetch repositories using the [GitHub API](https://docs.github.com/en/rest) and then store them in a [MongoDB](https://www.mongodb.com/) database.
 
-For every repository found, it searches thoroughly for potential image URLs that could be used by the App.
+For every repository found, it searches thoroughly for potential image URLs that represent the color schemes, and that could be used by the App.
 
 ### Links
 
