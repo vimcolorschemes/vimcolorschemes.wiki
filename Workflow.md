@@ -27,7 +27,7 @@ At build time, Gatsby creates [nodes](https://www.gatsbyjs.org/docs/node-model) 
 
 ### Image processing
 
-Since only image URLs are stored in the database, Gatsby needs to download all the images at build time. With every image, it [creates remote nodes](https://www.gatsbyjs.org/docs/preprocessing-external-images/) so that the images can be used with [gatsby-image](https://www.gatsbyjs.org/packages/gatsby-image/). This makes all the site images lazy-loaded, speeding the website.
+Since only image URLs are stored in the database, Gatsby needs to download all the images at build time. It [creates remote nodes](https://www.gatsbyjs.org/docs/preprocessing-external-images/) out of every image so that they can be used with [gatsby-image](https://www.gatsbyjs.org/packages/gatsby-image/). This makes all the site images lazy-loaded, speeding the website.
 
 ## 🎬 The Studio
 
