@@ -12,7 +12,7 @@ The worker is a [python](https://www.python.org/) function that runs daily. Its 
 
 In each repository found with the query, the worker also looks for images. Every image found gets its URL stored with the repository. The two ways it looks for an image is by reading the readme file looking for a potential image URL, and by looking through each directory of the repository looking for an image file. By default, the worker stops after finding 7 valid image URLs.
 
-The reason the worker only stored URLs is to keep its running time low.
+The reason the worker only stores URLs is to keep its running time low.
 
 ### Other duties
 
