@@ -10,15 +10,7 @@
 
 The Worker is a [python](https://www.python.org/) function that runs daily. Its main goal is to fetch repositories using the [GitHub API](https://docs.github.com/en/rest) and then store them in a [MongoDB](https://www.mongodb.com/) database.
 
-### A search for images
-
-In each repository found with the query, the Worker also looks for images. Every image found gets its URL stored with the repository. The two ways it looks for an image is by reading the readme file looking for a potential image URL, and by looking through each directory of the repository looking for an image file. By default, the worker stops after finding 7 valid image URLs.
-
-The reason the Worker only stores URLs is to keep its running time low.
-
-### Other duties
-
-The Worker also has side functionalities such as cleaning the database of duplicate or no longer valid images.
+For every repository found, it searches thoroughly for potential image URLs that could be used by the App.
 
 ### Links
 
