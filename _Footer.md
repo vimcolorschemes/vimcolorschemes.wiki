@@ -1,1 +1,1 @@
-![logo](https://raw.githubusercontent.com/reobin/colorschemes.dev/c897a4ac0184ab7a3777742566d627ebff3ee881/src/images/logo.svg)
+<img src="https://raw.githubusercontent.com/reobin/colorschemes.dev/c897a4ac0184ab7a3777742566d627ebff3ee881/src/images/logo.svg" alt="colorschemes.dev logo" width="200" />
