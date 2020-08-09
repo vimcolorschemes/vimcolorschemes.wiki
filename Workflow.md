@@ -1,5 +1,7 @@
 ## Acting agents
 
+3 agents working in sync make colorschemes.dev possible:
+
 - The Worker
 - The App
 - The Studio
