@@ -23,7 +23,7 @@ The import is a sequence of actions resulting in a set of repositories stored in
     2. Check if images should be fetched for the repository
         - Images are fetched if the repository is not present in the database, or if the last commit to the default branch has been made after the last import of the repository.
     3. Fetch the readme file
-    4. Search the readme file for image urls
+    4. Search the readme file for image URLs
     5. Search the repository file tree for image files
         - If one is found, an URL is built using its path.
     6. Accumulate the URLs in a list.
