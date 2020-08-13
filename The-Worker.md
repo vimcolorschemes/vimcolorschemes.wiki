@@ -73,7 +73,8 @@ Here is what a repository might look like the database:
     "updated_at": {
         "$date": "2020-08-08T22:37:21.465Z"
     },
-    "featured_image_url": null
+    "featured_image_url": null,
+    "valid": true
 }
 ```
 
