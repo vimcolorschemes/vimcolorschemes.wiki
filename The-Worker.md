@@ -4,85 +4,119 @@
 
 Since the Worker is a big part of colorschemes.dev, and works in the shadow, I thought it deserved its own wiki page.
 
-## 2 functions
+## 3 functions
 
-The Worker does 2 things:
+The Worker does 3 things:
 
 - [import repositories](#the-import)
+- [update repositories](#the-update)
 - [clean them](#the-clean)
 
 It is currently configured to do both of these things daily to ensure up-to-date, clean data.
 
 ## The import
 
-The import is a sequence of actions resulting in a set of repositories stored in a MongoDB database.
+The import is simple. It fetches a list of repositories trough the GitHub API matching 1 or more queries.
 
-1. Fetch repositories using [GitHub API's search](https://docs.github.com/en/rest/reference/search)
-2. For each repository
-    1. Fetch the date of the last commit of the default branch
-    2. Check if images should be fetched for the repository
-        - Images are fetched if the repository is not present in the database, or if the last commit to the default branch has been made after the last import of the repository.
-    3. Fetch the readme file
-    4. Search the readme file for image URLs
-    5. Search the repository file tree for image files
-        - If one is found, an URL is built using its path.
-    6. Accumulate the URLs in a list.
-    7. Upsert the repository in the database with the need info.
-3. Create an `import` entry in the database
+Queries (as of 2020-08-21) are the following:
 
+* `vim color scheme NOT dotfiles sort:stars stars:>0`
+* `vim colorscheme NOT dotfiles sort:stars stars:>0`
+* `vim colour scheme NOT dotfiles sort:stars stars:>0`
+* `vim colourscheme NOT dotfiles sort:stars stars:>0`
 
-### Repository Schema
+Each repository is stored in the database, after cleaning the fields to keep only the ones we need.
 
-Here is what a repository might look like the database:
+Example of a repository at this stage:
+
 ```json
 {
-    "_id": {
-        "$oid": "5f2c198ac4cc4b65a56e58d0"
-    },
-    "name": "gruvbox",
-    "owner": {
-        "name": "morhetz",
-        "avatar_url": "https://avatars1.githubusercontent.com/u/554231?v=4"
-    },
-    "default_branch": "master",
-    "description": "Retro groove color scheme for Vim",
-    "github_created_at": {
-        "$date": "2012-11-28T00:37:31.000Z"
-    },
-    "github_id": 6893638,
-    "github_url": "https://github.com/morhetz/gruvbox",
-    "homepage_url": "",
-    "image_urls": [
-        "http://i.imgur.com/GkIl8Fn.png",
-        "http://i.imgur.com/X75niEa.png",
-        "http://i.imgur.com/wRQceUR.png",
-        "http://i.imgur.com/wa666xg.png",
-        "http://i.imgur.com/49qKyYW.png",
-        "http://i.imgur.com/5MSbe6T.png"
-    ],
-    "last_commit_at": {
-        "$date": "2020-07-03T12:42:06.000Z"
-    },
-    "pushed_at": {
-        "$date": "2020-07-28T21:26:50.000Z"
-    },
-    "stargazers_count": 7820,
-    "blacklisted_image_urls": [
-        "http://i.imgur.com/49qKyYW.png"
-    ],
-    "updated_at": {
-        "$date": "2020-08-08T22:37:21.465Z"
-    },
-    "featured_image_url": null,
-    "valid": true
+  "_id": { "$oid": "5f4040c01886e39a30fdc538" },
+  "name": "gruvbox",
+  "owner": {
+    "name": "morhetz",
+    "avatar_url": "https://avatars1.githubusercontent.com/u/554231?v=4"
+  },
+  "default_branch": "master",
+  "description": "Retro groove color scheme for Vim",
+  "github_created_at": { "$date": "2012-11-28T00:37:31.000Z" },
+  "github_id": 6893638,
+  "github_url": "https://github.com/morhetz/gruvbox",
+  "homepage_url": "",
+  "pushed_at": { "$date": "2020-07-28T21:26:50.000Z" },
+  "stargazers_count": 7876
 }
 ```
 
-### About repository fetching
+## The update
 
-To fetch a certain kind of repository, it is possible to configure which query it is going to use to make the calls to the API. For example, [vimcolorschemes.com](https://vimcolorschemes.com) uses `colorscheme OR scheme OR colors language:vim sort:stars`.
+The update is a sequence of actions resulting in basically adding a bunch of fields to a repository so that it can be used on the website.
 
-[See docs about GitHub API's query language.](https://docs.github.com/en/github/searching-for-information-on-github/understanding-the-search-syntax)
+### The added fields
+
+Fields hopefully added are:
+
+* `image_urls`: the list of valid image URLs to use
+* `last_commit_at`: self-explanatory
+* `valid`: `true` if the repository was found to be a valid vim color scheme
+* `fetched_at`: last time the repository was properly fetched
+
+### The sequence
+
+Here's some pseudo-code, helping understand how the algorithm updating the repositories does its work:
+
+1. Fetch all repositories from the database
+2. For each repository
+    1. Fetch the date of the last commit of the default branch
+    2. Check if the repository should be fetched *
+        1. Get all repository files
+        2. Check if one of them is a vim color scheme
+        3. Set the `valid` field **
+        4. If valid, go on and fetch all image URLs
+            1. Get the readme file
+            2. Search the readme file for image URLs
+            3. Search the repository file tree for image files
+            4. Accumulate the URLs in a list
+    7. Upsert the repository in the database
+3. Create an report entry in the database
+
+\* The repository is fetched if it is not present in the database, was never fetched before, or if the last commit to the default branch has been made after the last import of the repository.
+
+\** The value of `valid` is set to `true` if one of the files found is a vim color scheme, `false` otherwise.
+
+An example of a valid vim color scheme after this stage is:
+
+```json
+{
+  "_id": { "$oid": "5f4040c01886e39a30fdc538" },
+  "name": "gruvbox",
+  "owner": {
+    "name": "morhetz",
+    "avatar_url": "https://avatars1.githubusercontent.com/u/554231?v=4"
+  },
+  "default_branch": "master",
+  "description": "Retro groove color scheme for Vim",
+  "github_created_at": { "$date": "2012-11-28T00:37:31.000Z" },
+  "github_id": 6893638,
+  "github_url": "https://github.com/morhetz/gruvbox",
+  "homepage_url": "",
+  "pushed_at": { "$date": "2020-07-28T21:26:50.000Z" },
+  "stargazers_count": 7876,
+  "fetched_at": { "$date": "2020-08-21T17:48:26.439Z" },
+  "image_urls": [
+    "http://i.imgur.com/GkIl8Fn.png",
+    "http://i.imgur.com/X75niEa.png",
+    "http://i.imgur.com/wRQceUR.png",
+    "http://i.imgur.com/wa666xg.png",
+    "http://i.imgur.com/49qKyYW.png",
+    "http://i.imgur.com/5MSbe6T.png"
+  ],
+  "last_commit_at": { "$date": "2020-07-03T12:42:06.000Z" },
+  "valid": true,
+  "vim_color_scheme_file_paths": ["master/colors/gruvbox.vim"]
+}
+
+```
 
 ## The clean
 
