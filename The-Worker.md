@@ -8,15 +8,15 @@ Since the Worker is a big part of colorschemes.dev, and works in the shadow, I t
 
 The Worker does 3 things:
 
-- [import repositories](#the-import)
-- [update repositories](#the-update)
-- [clean them](#the-clean)
+- [import repositories](#the-import): Search repositories, update basic info
+- [update repositories](#the-update): Get all repositories from the database, fetch advanced info if needed
+- [clean them](#the-clean): Get all repositories from the database, clean image URLs
 
 It is currently configured to do both of these things daily to ensure up-to-date, clean data.
 
 ## The import
 
-The import is simple. It fetches a list of repositories trough the GitHub API matching 1 or more queries.
+The import is simple. It fetches a list of repositories through the GitHub API matching 1 or more queries.
 
 Queries (as of 2020-08-21) are the following:
 
