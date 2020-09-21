@@ -10,7 +10,7 @@ There are two ways to get up and running with vimcolorschemes.
 
 That's it. The script will:
 - `docker-compose build`: build the docker image for the database and the app
-- `docker-compose up`: start the containers
+- `docker-compose up`: start the application
 
 ## 2. Local
 
