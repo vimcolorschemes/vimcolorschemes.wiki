@@ -1,4 +1,4 @@
-Following **all the next steps** will ensure your success as a colorschemes.dev contributor:
+Following **all the next steps** will ensure your success as a vimcolorschemes contributor:
 
 1. [Have a basic understanding of how the app's workflow](https://github.com/reobin/colorschemes.dev/wiki/Workflow)
 2. Read the [contribution guidelines.](https://github.com/reobin/colorschemes.dev/blob/develop/.github/CONTRIBUTING.md)
