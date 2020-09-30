@@ -2,7 +2,7 @@
   <img src="https://github.com/reobin/colorschemes.dev-worker/blob/develop/media/logo.png" alt="logo" width="400" />
 </p>
 
-Since the Worker is a big part of colorschemes.dev, and works in the shadow, I thought it deserved its own wiki page.
+The worker is an essential part of vimcolorschemes. It manages the data for all the repositories of the app.
 
 ## 3 functions
 
@@ -13,6 +13,8 @@ The Worker does 3 things:
 - [clean them](#the-clean): Get all repositories from the database, clean image URLs
 
 It is currently configured to do both of these things daily to ensure up-to-date, clean data.
+
+After its job is done, the app fetches the data and builds the [vimcolorschemes.com](https://vimcolorschemes.com) that we know.
 
 ## The import
 
